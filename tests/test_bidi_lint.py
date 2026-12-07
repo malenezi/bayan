@@ -74,11 +74,12 @@ class Text(unittest.TestCase):
 
     def test_ranges_expressions_handles(self):
         for s in ("من 10 – 20 مقعدًا", "الناتج 5 + 3 = 8", "تابعنا @bayan_dev", "نستخدم C++ يوميًا", "زر https://example.com/docs/", "تغيّر بمقدار -18% هذا الشهر",
-                  "الفترة 2024-2026", "التاريخ 2026-11-15"):
+                  "الفترة 2024-2026", "التاريخ 2026-11-15", "إصدار NIST، 600-1"):
             self.assertIn("BD107", ids(lint(page("<p>%s</p>" % s, GOOD_CSS))), s)
 
     def test_plain_numbers_and_words_are_fine(self):
-        for s in ("لدينا 250 موظفًا", "بنسبة 45% هذا العام", "نعمل مع React و Python", "في عام 2026", "السعر 1,250.50 ريال", "في 15/11/2026 الساعة 7:30", "من 10 إلى 20"):
+        for s in ("لدينا 250 موظفًا", "بنسبة 45% هذا العام", "نعمل مع React و Python", "في عام 2026", "السعر 1,250.50 ريال", "في 15/11/2026 الساعة 7:30", "من 10 إلى 20",
+                  "إطار NIST AI 600-1 للذكاء التوليدي", "معيار ISO 27001-2022 للأمن"):
             self.assertNotIn("BD107", ids(lint(page("<p>%s</p>" % s, GOOD_CSS))), s)
 
     def test_ltr_document_not_checked_for_reordering(self):

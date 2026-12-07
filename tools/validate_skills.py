@@ -16,6 +16,11 @@ import shutil
 import subprocess
 import sys
 
+
+def _read(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILLS = os.path.join(ROOT, "skills")
 SHARED = os.path.join(ROOT, "shared", "scripts")
@@ -64,7 +69,7 @@ def check_skill(name):
     add("SKILL.md exists", os.path.isfile(path))
     if not os.path.isfile(path):
         return res
-    text = open(path, encoding="utf-8").read()
+    text = _read(path)
     try:
         fm, body = parse_frontmatter(text)
     except ValueError as exc:
@@ -99,12 +104,12 @@ def check_skill(name):
     refs = sorted(os.listdir(refs_dir)) if os.path.isdir(refs_dir) else []
     unlinked = [r for r in refs if "references/" + r not in local]
     add("every reference is linked from SKILL.md", not unlinked, ", ".join(unlinked) or "%d files" % len(refs))
-    no_toc = [r for r in refs if open(os.path.join(refs_dir, r), encoding="utf-8").read().count("\n") > 100
-              and "## Contents" not in open(os.path.join(refs_dir, r), encoding="utf-8").read()]
+    no_toc = [r for r in refs if _read(os.path.join(refs_dir, r)).count("\n") > 100
+              and "## Contents" not in _read(os.path.join(refs_dir, r))]
     add("long references have a contents list", not no_toc, ", ".join(no_toc))
     chained = []
     for r in refs:
-        t = open(os.path.join(refs_dir, r), encoding="utf-8").read()
+        t = _read(os.path.join(refs_dir, r))
         if re.search(r"\]\((?!https?:)[^)]*\.md\)", t):
             chained.append(r)
     add("no reference-to-reference chains", not chained, ", ".join(chained))
@@ -127,7 +132,8 @@ def check_plugin():
     for rel, required in ((".claude-plugin/plugin.json", ("name",)), (".claude-plugin/marketplace.json", ("name", "owner", "plugins"))):
         path = os.path.join(ROOT, rel)
         try:
-            data = json.load(open(path, encoding="utf-8"))
+            with open(path, encoding="utf-8") as fh:
+                data = json.load(fh)
             ok = all(k in data for k in required)
             res.append((rel + " parses with required fields", ok, ", ".join(required)))
             if rel.endswith("marketplace.json"):
