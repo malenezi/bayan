@@ -5,7 +5,7 @@ license: MIT
 compatibility: Bundled scripts need Python 3.9+ (standard library only). The guidance works without them.
 metadata:
   author: malenezi
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Arabic UX writing and transcreation

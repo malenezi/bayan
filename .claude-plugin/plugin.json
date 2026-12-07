@@ -1,7 +1,7 @@
 {
   "name": "bayan",
   "description": "Arabic-first skills: bilingual RTL/LTR websites, cinematic HTML decks, RTL audits and Arabic UX writing, with linters that verify the output.",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "author": { "name": "Mamdouh Alenezi", "url": "https://github.com/malenezi" },
   "homepage": "https://github.com/malenezi/bayan",
   "repository": "https://github.com/malenezi/bayan",

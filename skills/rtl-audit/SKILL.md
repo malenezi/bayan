@@ -5,7 +5,7 @@ license: MIT
 compatibility: Bundled scripts need Python 3.9+ (standard library only). Works on HTML, CSS/SCSS, JSX/TSX/Vue/Svelte class names, and JSON/Markdown/text content.
 metadata:
   author: malenezi
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # RTL and Arabic audit
