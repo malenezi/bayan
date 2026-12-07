@@ -315,6 +315,14 @@ def check_css(rules, path, arabic_ctx, emit, inline_latin=False):
 
 
 # --------------------------------------------------------------------------- text
+def _after_latin(text, idx):
+    """True when the character before idx, skipping spaces, is a Latin letter."""
+    j = idx - 1
+    while j >= 0 and text[j] in " \u00A0":
+        j -= 1
+    return j >= 0 and ("A" <= text[j] <= "Z" or "a" <= text[j] <= "z")
+
+
 def check_text(text, path, line, col, rtl, emit, risky=True):
     """Checks on a run of human-readable text. rtl: effective direction is RTL."""
     def pos(idx):
@@ -336,6 +344,8 @@ def check_text(text, path, line, col, rtl, emit, risky=True):
                 for m in rx.finditer(text):
                     if any(a < m.end() and m.start() < b for a, b in taken):
                         continue
+                    if label.startswith("range") and _after_latin(text, m.start()):
+                        continue  # digits after a Latin word join its LTR run (UBA W7): "NIST AI 600-1" renders as written
                     taken.append((m.start(), m.end()))
                     emit("BD107", path, *pos(m.start()), "%s '%s' is not isolated" % (label, _clip(m.group(0), 32)), _clip(text[max(0, m.start() - 25): m.end() + 10]))
 
