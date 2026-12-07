@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+Nothing yet.
+
+## 1.0.2 (2026-12-07)
+
+Linter fix and documentation. The four skills move to 1.0.1 because their bundled `bidi_lint.py` changed; their instructions, references and templates did not.
+
 - `bidi_lint.py` (BD107): a range written straight after a Latin word, such as `NIST AI 600-1` or `ISO 27001-2022`, is no longer reported. Under the Unicode bidi algorithm its digits join the Latin word's left-to-right run (rule W7), so it renders as written. A range after Arabic text or Arabic punctuation is still reported. Found by running the linter on the Academy's resource hub; two new test cases each way.
 - README (English and Arabic): the Academy is described as it is now, an open reference rather than a curriculum, without slide counts that go stale, and with the pages its CI checks with `bidi_lint`.
 - `tools/validate_skills.py` closes every file it reads (no more `ResourceWarning` in the test run).

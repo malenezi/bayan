@@ -1,7 +1,7 @@
 {
   "name": "bayan",
   "owner": { "name": "Mamdouh Alenezi", "url": "https://github.com/malenezi" },
-  "metadata": { "description": "Arabic-first skills for Claude", "version": "1.0.0" },
+  "metadata": { "description": "Arabic-first skills for Claude", "version": "1.0.2" },
   "plugins": [
     {
       "name": "bayan",
